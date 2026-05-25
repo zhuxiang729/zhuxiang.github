@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>朱祥 | ZX Portfolio & Life</title>
+    <!-- Tailwind CSS (local) -->
+    <script src="tailwind.js"></script>
+    <!-- Lucide Icons (local) -->
+    <script src="lucide.js"></script>
+    <script src="photos.js"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Inter"', '"Noto Sans SC"', 'sans-serif'],
+                        serif: ['"Playfair Display"', '"Noto Serif SC"', 'serif'],
+                    },
+                    colors: {
+                        gold: {
+                            50: '#fbf9f4',
+                            100: '#f3ede0',
+                            200: '#e5d7be',
+                            500: '#c5a880',
+                            600: '#b39268',
+                            700: '#96764f',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        
+
+        body {
+            background-color: #050505;
+            color: #f3f4f6;
+            overflow-x: hidden;
+        }
+
+        /* 隐藏系统默认光标（以使用我们高级定制的光标，仅在支持的设备上） */
+        @media (pointer: fine) {
+            body {
+                cursor: none;
+            }
+            a, button, [role="button"], .gallery-card-inner {
+                cursor: none;
+            }
+        }
+
+        /* 隐藏滚动条但保留滚动 */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #050505;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1f1f1f;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #333333;
+        }
+
+        /* 极度平滑的过渡动画 */
+        .smooth-transition {
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* 鼠标跟随光晕背景 - 更大更柔和 */
+        #mouse-spotlight {
+            pointer-events: none;
+            background: radial-gradient(1200px circle at var(--x) var(--y), rgba(197, 168, 128, 0.04), rgba(197, 168, 128, 0.01) 30%, transparent 60%);
+            z-index: 1;
+            transition: background 0.3s ease;
+        }
+
+        /* 隐藏横滑滚动条 */
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* 横滑包装器 */
+        .scroll-wrapper {
+            position: relative;
+        }
+
+        /* 位置指示点动画 */
+        .scroll-dots span {
+            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* 精选特辑：灰度→彩色悬停 */
+        .featured-card {
+            aspect-ratio: 4 / 3;
+            background: #050505;
+            overflow: hidden;
+        }
+        .featured-card .gallery-card-inner {
+            background: #050505;
+            overflow: hidden;
+            border-radius: 1rem;
+        }
+        .featured-card img {
+            filter: grayscale(100%);
+            transition: filter 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .featured-card:hover img {
+            filter: grayscale(0%);
+        }
+
+        /* 卡片光照层 */
+        .card-light {
+            z-index: 5;
+            mix-blend-mode: soft-light;
+        }
+
+        /* 自定义微物理惯性光标 */
+        #custom-cursor {
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            transition: width 0.3s, height 0.3s, background-color 0.3s, border-color 0.3s;
+            z-index: 9999;
+        }
+
+        #custom-cursor-dot {
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            z-index: 9999;
+        }
+
+        /* 3D 卡片效果外壳容器 */
+        .card-perspective {
+            perspective: 1200px;
+        }
+
+        /* 玻璃质感模糊面板 */
+        .glass-panel {
+            background: rgba(10, 10, 10, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px border: rgba(255, 255, 255, 0.03);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-gold-500 selection:text-black">
+
+    <!-- 磁吸自定义物理光标 (仅在支持鼠标的设备显示) -->
+    <div id="custom-cursor" class="hidden md:block fixed w-8 h-8 border border-gold-500/40 rounded-full top-0 left-0"></div>
+    <div id="custom-cursor-dot" class="hidden md:block fixed w-1.5 h-1.5 bg-gold-500 rounded-full top-0 left-0"></div>
+
+    <!-- 鼠标动态光晕背景 -->
+    <div id="mouse-spotlight" class="fixed inset-0"></div>
+
+    <!-- 极简高级开场幕帘 (Splash Screen) -->
+    <div id="splash-screen" class="fixed inset-0 z-50 flex items-center justify-center bg-black/30 backdrop-blur-sm">
+        <div class="text-center z-10 px-6">
+            <h2 class="font-serif text-xs tracking-[0.5em] text-gold-500 uppercase mb-4 opacity-0 transform translate-y-6 transition-all duration-1000 ease-out" id="splash-sub">
+                欢迎来到我的世界
+            </h2>
+            <h1 class="font-serif text-4xl md:text-7xl font-light tracking-[0.25em] text-white opacity-0 transform translate-y-6 transition-all duration-1000 delay-300 ease-out" id="splash-title">
+                朱祥 <span class="font-sans font-extralight text-2xl text-neutral-400 tracking-normal ml-2">ZHUXIANG</span>
+            </h1>
+            <p class="text-[11px] text-neutral-500 tracking-[0.3em] font-light mt-3 opacity-0 transform translate-y-4 transition-all duration-1000 delay-500 ease-out" id="splash-desc">
+                行于高山 · 栖于生活 · 光影为笔 · 记录温存
+            </p>
+            <div class="h-[1px] w-0 bg-gold-500/50 mx-auto mt-8 transition-all duration-1000 delay-700" id="splash-line"></div>
+        </div>
+    </div>
+
+    <!-- 顶栏导航 -->
+    <header class="fixed top-0 left-0 right-0 z-40 bg-black/10 backdrop-blur-md border-b border-white/[0.02] transition-all duration-300 px-6 py-5 md:px-12 flex justify-between items-center">
+        <a href="#home" class="group flex items-center space-x-3 interactive-element">
+            <span class="font-serif text-xl tracking-[0.25em] text-white group-hover:text-gold-500 transition-colors duration-300">朱祥</span>
+            <span class="text-[9px] border border-gold-500/30 text-gold-500 px-2 py-0.5 rounded tracking-widest scale-90">ZHUXIANG</span>
+        </a>
+        
+        <!-- 导航项 -->
+        <nav class="hidden md:flex items-center space-x-10 text-xs tracking-[0.2em] text-neutral-400 font-light">
+            <a href="#home" class="hover:text-white transition-colors duration-300 relative py-1 interactive-element after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1px] after:bg-gold-500 hover:after:w-full after:transition-all after:duration-300">首页</a>
+            <a href="#life-section" class="hover:text-white transition-colors duration-300 relative py-1 interactive-element after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1px] after:bg-gold-500 hover:after:w-full after:transition-all after:duration-300">生活记录</a>
+            <a href="#photography-section" class="hover:text-white transition-colors duration-300 relative py-1 interactive-element after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1px] after:bg-gold-500 hover:after:w-full after:transition-all after:duration-300">摄影创作</a>
+            <a href="#about" class="hover:text-white transition-colors duration-300 relative py-1 interactive-element after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1px] after:bg-gold-500 hover:after:w-full after:transition-all after:duration-300">关于朱祥</a>
+        </nav>
+
+        <!-- 右侧环境交互 -->
+        <div class="flex items-center space-x-4">
+            <button onclick="toggleMusic()" class="text-neutral-400 hover:text-white transition-colors duration-300 p-2 relative group interactive-element" title="环境背景乐">
+                <i data-lucide="music" class="w-4.5 h-4.5"></i>
+            </button>
+            <a href="#about" class="border border-white/10 hover:border-gold-500/50 px-5 py-2 rounded-full text-xs tracking-widest text-neutral-300 hover:text-gold-500 transition-all duration-300 interactive-element">
+                关于
+            </a>
+            <button class="md:hidden text-white interactive-element" onclick="toggleMobileMenu()">
+                <i data-lucide="menu" class="w-6 h-6" id="menu-icon"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- 移动端侧边栏 -->
+    <div id="mobile-menu" class="fixed inset-0 z-30 bg-[#070707]/98 backdrop-blur-2xl flex flex-col justify-center items-center space-y-8 transform translate-x-full transition-transform duration-500 ease-in-out">
+        <a href="#home" onclick="toggleMobileMenu()" class="font-serif text-2xl text-neutral-400 hover:text-white">首页</a>
+        <a href="#life-section" onclick="toggleMobileMenu()" class="font-serif text-2xl text-neutral-400 hover:text-white">生活记录</a>
+        <a href="#photography-section" onclick="toggleMobileMenu()" class="font-serif text-2xl text-neutral-400 hover:text-white">摄影创作</a>
+        <a href="#about" onclick="toggleMobileMenu()" class="font-serif text-2xl text-neutral-400 hover:text-white">关于朱祥</a>
+    </div>
+
+    <!-- 首屏 (Hero Section) - 16:9 动态视频背景 -->
+    <section id="home" class="min-h-screen relative flex items-center justify-center pt-24 px-6 overflow-hidden">
+        <!-- 视频画幅背景容器 -->
+        <div class="absolute inset-0 z-0 overflow-hidden flex items-center justify-center">
+            <!-- 首屏视频背景 -->
+            <video id="hero-video" autoplay loop muted playsinline class="w-full h-full object-cover scale-105" style="animation: videoFadeIn 1.5s ease-out forwards;">
+                <source src="2b872171c43c66140095c3832e62a37f_raw.mp4" type="video/mp4">
+            </video>
+            <!-- 底部渐变过渡，柔和衔接下方内容 -->
+            <div class="absolute bottom-0 left-0 right-0 h-40 bg-gradient-to-t from-[#050505] via-[#050505]/40 to-transparent z-10 pointer-events-none"></div>
+        </div>
+
+        <div class="relative z-10 text-center max-w-4xl mx-auto pt-10" id="hero-text-container">
+            <div class="inline-flex items-center space-x-2 bg-white/5 border border-white/10 px-4 py-1.5 rounded-full mb-8 backdrop-blur-md transform -translate-y-4 opacity-0 animate-fade-in-up" style="animation-delay: 1.5s; animation-fill-mode: forwards;">
+                <span class="w-1.5 h-1.5 rounded-full bg-gold-500 animate-pulse"></span>
+                <span class="text-[10px] text-neutral-300 tracking-[0.3em] font-light">CINEMATIC MOMENTS</span>
+            </div>
+
+            <h1 class="font-serif text-5xl md:text-8xl font-light tracking-[0.12em] mb-8 leading-none transform -translate-y-4 opacity-0 animate-fade-in-up" style="animation-delay: 1.7s; animation-fill-mode: forwards;">
+                行于高山 栖于<span class="text-transparent bg-clip-text bg-gradient-to-r from-gold-200 via-white to-gold-500">生活</span>
+            </h1>
+
+            <p class="text-neutral-300 font-light text-sm md:text-base max-w-2xl mx-auto tracking-[0.2em] leading-loose mb-14 transform -translate-y-4 opacity-0 animate-fade-in-up" style="animation-delay: 1.9s; animation-fill-mode: forwards;">
+                “我将高山旷野的自由与温热生活的喧闹，在光圈和快门间分类归置。<br class="hidden md:inline">
+                这里主要是我的生活轨迹，附着微小而真切的情感。”
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-5 transform -translate-y-4 opacity-0 animate-fade-in-up" style="animation-delay: 2.1s; animation-fill-mode: forwards;">
+                <a href="#life-section" class="group relative px-10 py-4 bg-white text-black hover:bg-gold-500 hover:text-white rounded-full text-xs tracking-[0.25em] font-semibold transition-all duration-500 shadow-xl shadow-white/5 overflow-hidden flex items-center space-x-2 interactive-element">
+                    <span>观览生活记录</span>
+                    <i data-lucide="chevron-down" class="w-4 h-4 group-hover:translate-y-1 transition-transform"></i>
+                </a>
+                <a href="#photography-section" class="group px-9 py-4 bg-transparent border border-white/10 hover:border-gold-500/50 hover:bg-white/5 rounded-full text-xs tracking-[0.25em] text-neutral-300 hover:text-gold-500 transition-all duration-500 interactive-element">
+                    精选摄影创作
+                </a>
+            </div>
+        </div>
+
+        <!-- 装饰信息区 -->
+        <div class="absolute bottom-8 left-12 hidden lg:flex flex-col space-y-1.5 opacity-40 text-[10px] tracking-widest font-mono">
+            <span class="text-neutral-500">SHOOTING PARAMETERS</span>
+            <span class="text-neutral-300">OSMO ACTION 5 PRO / 4K 60FPS</span>
+        </div>
+        
+        <div class="absolute bottom-8 right-12 hidden lg:flex flex-col items-end space-y-1.5 opacity-40 text-[10px] tracking-widest font-mono">
+            <span class="text-neutral-500">GALLERY VERSION</span>
+            <span class="text-neutral-300">2.0 / MULTI-RATIO EDITION</span>
+        </div>
+
+        <!-- 下拉提示 -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center space-y-2 opacity-50">
+            <span class="text-[9px] tracking-[0.4em] uppercase text-neutral-400">滑动探索</span>
+            <div class="w-5 h-8 border border-white/20 rounded-full flex justify-center p-1">
+                <div class="w-1 h-1.5 bg-gold-500 rounded-full animate-bounce"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 视觉过渡面板 -->
+    <section class="border-y border-white/[0.02] bg-[#070707] py-14 px-6 relative z-10">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+            <p class="font-serif text-lg text-neutral-400 tracking-wider text-center md:text-left">
+                “摄影，就是把日常生活的柴米油盐，揉进落日熔金的诗意。”
+            </p>
+            <div class="h-[1px] w-16 bg-gold-500/30 hidden md:block"></div>
+            <div class="flex gap-10 font-mono text-center">
+                <div>
+                    <h5 class="text-gold-500 text-sm">LIFE</h5>
+                    <p class="text-xl font-light text-white mt-1">80% 篇幅</p>
+                </div>
+                <div>
+                    <h5 class="text-gold-500 text-sm">RATIOS</h5>
+                    <p class="text-xl font-light text-white mt-1">4 种画幅</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 精选特辑：双图灰度→彩色交互 -->
+    <section class="py-20 px-6 md:px-12 bg-[#060606] border-b border-white/[0.02] relative z-10">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-12">
+                <span class="text-xs text-gold-500 tracking-[0.4em] font-light uppercase">Featured</span>
+                <h2 class="font-serif text-2xl md:text-4xl text-white font-light mt-2 tracking-wide">精选特辑</h2>
+                <p class="text-xs text-neutral-500 mt-2 tracking-widest">触碰画面 · 唤醒色彩</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10">
+                <!-- 左图 -->
+                <div class="featured-card card-perspective group relative overflow-hidden rounded-2xl cursor-none interactive-element">
+                    <div class="gallery-card-inner relative w-full h-full overflow-hidden rounded-2xl">
+                        <img src="6edc2464ca32183eb0e724f152c7b253.jpg" alt="精选作品"
+                             class="w-full h-full object-cover">
+                        <div class="card-light absolute inset-0 opacity-0 transition-opacity duration-300 pointer-events-none"></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
+                        <div class="absolute bottom-6 left-6 opacity-0 group-hover:opacity-100 transition-all duration-500 translate-y-2 group-hover:translate-y-0">
+                            <span class="text-xs text-gold-400 tracking-widest font-light">EXPLORE</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 右图 -->
+                <div class="featured-card card-perspective group relative overflow-hidden rounded-2xl cursor-none interactive-element">
+                    <div class="gallery-card-inner relative w-full h-full overflow-hidden rounded-2xl">
+                        <img src="2aa3ce06a541848723b291ec79300225.jpg" alt="精选作品"
+                             class="w-full h-full object-cover">
+                        <div class="card-light absolute inset-0 opacity-0 transition-opacity duration-300 pointer-events-none"></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
+                        <div class="absolute bottom-6 left-6 opacity-0 group-hover:opacity-100 transition-all duration-500 translate-y-2 group-hover:translate-y-0">
+                            <span class="text-xs text-gold-400 tracking-widest font-light">EXPLORE</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 视频过渡一 -->
+    <section class="py-16 px-6 md:px-12 bg-[#050505] relative z-10">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-8">
+                <span class="text-[10px] text-gold-500/60 tracking-[0.3em] font-mono uppercase">Cinematic Interlude</span>
+            </div>
+            <div class="relative overflow-hidden rounded-2xl aspect-[16/9] bg-black">
+                <video autoplay loop muted playsinline class="absolute inset-0 w-full h-full object-cover">
+                    <source src="微信视频2026-05-25_221747_908.mp4" type="video/mp4">
+                </video>
+            </div>
+        </div>
+    </section>
+
+    <!-- 板块一：生活记录 (Life Stories) -->
+    <!-- 强调个人温馨，采用错落有致的生活黄金比例（3:4 人像与 1:1 拍立得日常为主） -->
+    <section id="life-section" class="py-24 px-6 md:px-12 relative z-10">
+        <div class="max-w-7xl mx-auto">
+            
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 border-b border-white/5 pb-8">
+                <div>
+                    <span class="text-xs text-gold-500 tracking-[0.4em] font-light uppercase">PART ONE</span>
+                    <h2 class="font-serif text-3xl md:text-5xl text-white font-light mt-2 tracking-wide">生活日记 · <span class="font-sans text-2xl md:text-3xl text-neutral-500">Warm Snapshots</span></h2>
+                    <p class="text-xs text-neutral-400 mt-2 tracking-widest">此板块聚焦于我的日常细节。采用 3:4 与 1:1 等紧凑温暖的日常画幅，留存情感最细腻的瞬间。</p>
+                </div>
+                <div class="mt-4 md:mt-0 text-right font-mono text-xs text-neutral-500 tracking-widest">
+                    [ PORTRAIT 3:4 &amp; POLAROID 1:1 ]
+                </div>
+            </div>
+
+            <!-- 生活照片按比例分组横滑 -->
+            <div class="space-y-20" id="life-grid">
+                <!-- 动态渲染 -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 视频过渡二 -->
+    <section class="py-16 px-6 md:px-12 bg-[#050505] relative z-10">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-8">
+                <span class="text-[10px] text-gold-500/60 tracking-[0.3em] font-mono uppercase">Cinematic Interlude</span>
+            </div>
+            <div class="relative overflow-hidden rounded-2xl aspect-[16/9] bg-black">
+                <video autoplay loop muted playsinline class="absolute inset-0 w-full h-full object-cover">
+                    <source src="微信视频2026-05-25_221824_686.mp4" type="video/mp4">
+                </video>
+            </div>
+        </div>
+    </section>
+
+    <!-- 板块二：摄影创作 (Photography Works) -->
+    <!-- 强调大片视感，采用更阔、更经典的构图（16:9 电影宽屏、3:2 专业相机画幅） -->
+    <section id="photography-section" class="py-24 px-6 md:px-12 bg-[#080808] border-t border-white/[0.02] relative z-10">
+        <div class="max-w-7xl mx-auto">
+            
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 border-b border-white/5 pb-8">
+                <div>
+                    <span class="text-xs text-gold-500 tracking-[0.4em] font-light uppercase">PART TWO</span>
+                    <h2 class="font-serif text-3xl md:text-5xl text-white font-light mt-2 tracking-wide">光影定格 · <span class="font-sans text-2xl md:text-3xl text-neutral-500">Visual Vision</span></h2>
+                    <p class="text-xs text-neutral-400 mt-2 tracking-widest">此板块收录我关于自然、城市探索的风光与人文片羽。采用 16:9、3:2 等宽阔舒展的画幅。</p>
+                </div>
+                <div class="mt-4 md:mt-0 text-right font-mono text-xs text-neutral-500 tracking-widest">
+                    [ CINEMATIC 16:9 &amp; CLASSIC 3:2 ]
+                </div>
+            </div>
+
+            <!-- 摄影照片按比例分组横滑 -->
+            <div class="space-y-20" id="photography-grid">
+                <!-- 动态渲染摄影照片 -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 关于朱祥 (About Section) -->
+    <section id="about" class="py-24 px-6 md:px-12 bg-[#040404] border-t border-white/[0.02] relative z-10">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-16">
+                <span class="text-xs text-gold-500 tracking-[0.4em] uppercase font-light">About</span>
+                <h2 class="font-serif text-3xl md:text-5xl text-white font-light mt-3 tracking-wide">关于朱祥</h2>
+                <div class="h-[1px] w-16 bg-gold-500/30 mx-auto mt-6"></div>
+            </div>
+
+            <div class="space-y-10">
+                <!-- 自述 -->
+                <div class="text-center max-w-2xl mx-auto space-y-5">
+                    <p class="text-neutral-300 font-light leading-relaxed tracking-wide text-sm md:text-base">
+                        你好，我是朱祥。我偏爱手握镜头的踏实感，因为在那些转瞬即逝的世俗生活里，总有些片羽需要被温柔地拉长、定格。这个网站就是我的私人标本室。如你所见，这里的生活日记占了绝大多数，因为我始终坚信，生活的烟火气与真实细节，其魅力远胜于刻板刻意的大片。
+                    </p>
+                    <p class="text-neutral-400 font-light leading-relaxed tracking-wide text-sm">
+                        当我登顶高山面对辽阔山脉，我用 16:9 记录我的自由；而当我漫步于小街、置身于朋友家的茶几前、或是看着爱猫打盹，我更倾向于选择 3:4 或 1:1 的温情画幅。不同的比例，承载着我对待周遭环境不同的温度。
+                    </p>
+                </div>
+
+                <!-- 四格信息卡 -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 max-w-3xl mx-auto">
+                    <div class="bg-white/[0.02] border border-white/[0.04] rounded-xl p-6 text-center hover:bg-white/[0.04] hover:border-gold-500/20 transition-all duration-500">
+                        <i data-lucide="graduation-cap" class="w-6 h-6 text-gold-500/60 mx-auto mb-3"></i>
+                        <h4 class="text-[10px] text-neutral-500 tracking-widest uppercase mb-2">院校</h4>
+                        <p class="text-sm text-neutral-200 font-light">武汉科技大学</p>
+                    </div>
+                    <div class="bg-white/[0.02] border border-white/[0.04] rounded-xl p-6 text-center hover:bg-white/[0.04] hover:border-gold-500/20 transition-all duration-500">
+                        <i data-lucide="camera" class="w-6 h-6 text-gold-500/60 mx-auto mb-3"></i>
+                        <h4 class="text-[10px] text-neutral-500 tracking-widest uppercase mb-2">设备</h4>
+                        <p class="text-sm text-neutral-200 font-light">Canon EOS R7</p>
+                    </div>
+                    <div class="bg-white/[0.02] border border-white/[0.04] rounded-xl p-6 text-center hover:bg-white/[0.04] hover:border-gold-500/20 transition-all duration-500">
+                        <i data-lucide="map-pin" class="w-6 h-6 text-gold-500/60 mx-auto mb-3"></i>
+                        <h4 class="text-[10px] text-neutral-500 tracking-widest uppercase mb-2">坐标</h4>
+                        <p class="text-sm text-neutral-200 font-light">中国 · 武汉</p>
+                    </div>
+                    <div class="bg-white/[0.02] border border-white/[0.04] rounded-xl p-6 text-center hover:bg-white/[0.04] hover:border-gold-500/20 transition-all duration-500">
+                        <i data-lucide="message-circle" class="w-6 h-6 text-gold-500/60 mx-auto mb-3"></i>
+                        <h4 class="text-[10px] text-neutral-500 tracking-widest uppercase mb-2">联系</h4>
+                        <p class="text-sm text-neutral-200 font-light">QQ 3034098554</p>
+                    </div>
+                </div>
+
+                <!-- 信念与联系 -->
+                <div class="text-center pt-4">
+                    <p class="text-xs text-neutral-500 tracking-widest font-light">记录大过技巧 · 温度重于画质</p>
+                    <p class="text-[11px] text-neutral-600 mt-3">欢迎交流摄影与生活</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="bg-[#020202] py-14 px-6 border-t border-white/[0.02] text-center text-xs tracking-widest text-neutral-500 relative z-10">
+        <div class="max-w-6xl mx-auto space-y-4">
+            <p class="font-serif text-sm text-neutral-400">朱祥 · ZHUXIANG VISION &amp; ARCHIVE</p>
+            <p>© <span id="current-year">2026</span> All Rights Reserved. Crafted with deep interactions.</p>
+            <div class="flex justify-center space-x-6 text-[10px] text-neutral-600 pt-4">
+                <a href="#home" class="hover:text-gold-500 transition-colors interactive-element">回到主页</a>
+                <span>·</span>
+                <a href="#life-section" class="hover:text-gold-500 transition-colors interactive-element">生活记录</a>
+                <span>·</span>
+                <a href="#photography-section" class="hover:text-gold-500 transition-colors interactive-element">摄影创作</a>
+                <span>·</span>
+                <a href="#about" class="hover:text-gold-500 transition-colors interactive-element">关于作者</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 高级全屏沉浸式灯箱 (Lightbox) -->
+    <div id="lightbox" class="fixed inset-0 z-50 bg-black/98 backdrop-blur-2xl opacity-0 pointer-events-none transition-all duration-500 ease-out flex flex-col md:flex-row">
+        <!-- 左侧大图区域 -->
+        <div class="flex-1 relative flex items-center justify-center p-4 md:p-12 select-none">
+            <!-- 加载中指示 -->
+            <div id="lightbox-spinner" class="absolute w-10 h-10 border-2 border-gold-500/20 border-t-gold-500 rounded-full animate-spin"></div>
+            
+            <!-- 大图本体 -->
+            <img id="lightbox-img" src="" alt="" class="max-w-full max-h-[80vh] md:max-h-[90vh] object-contain shadow-2xl rounded opacity-0 transition-all duration-500 scale-95" onload="onLightboxImageLoad()">
+
+            <!-- 悬浮导航箭头 -->
+            <button onclick="prevImage()" class="absolute left-6 p-4 bg-neutral-900/40 hover:bg-neutral-900/80 text-white rounded-full transition-all duration-300 hover:scale-110 border border-white/5 interactive-element" title="上一张">
+                <i data-lucide="chevron-left" class="w-6 h-6"></i>
+            </button>
+            <button onclick="nextImage()" class="absolute right-6 p-4 bg-neutral-900/40 hover:bg-neutral-900/80 text-white rounded-full transition-all duration-300 hover:scale-110 border border-white/5 interactive-element" title="下一张">
+                <i data-lucide="chevron-right" class="w-6 h-6"></i>
+            </button>
+        </div>
+
+        <!-- 右侧详细信息面板 -->
+        <div class="w-full md:w-[380px] bg-black border-t md:border-t-0 md:border-l border-white/5 p-8 flex flex-col justify-between overflow-y-auto">
+            <div>
+                <!-- 控制头部 -->
+                <div class="flex items-center justify-between mb-8 pb-4 border-b border-white/5">
+                    <span id="lightbox-index" class="text-xs text-neutral-500 tracking-widest font-mono">01 / 09</span>
+                    <div class="flex items-center space-x-2">
+                        <button onclick="toggleSlideshow()" id="slideshow-btn" class="p-2 text-neutral-400 hover:text-white transition-colors interactive-element" title="幻灯片播放">
+                            <i data-lucide="play" class="w-4 h-4"></i>
+                        </button>
+                        <button onclick="closeLightbox()" class="p-2 text-neutral-400 hover:text-white transition-colors interactive-element" title="关闭 (Esc)">
+                            <i data-lucide="x" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 核心文字 -->
+                <div class="space-y-6">
+                    <div>
+                        <span id="lightbox-tag" class="inline-block px-2.5 py-0.5 bg-gold-500/10 text-gold-500 text-[10px] tracking-widest rounded uppercase">生活瞬间</span>
+                        <span id="lightbox-ratio-badge" class="inline-block px-2.5 py-0.5 ml-2 bg-white/5 text-neutral-400 text-[10px] tracking-widest rounded font-mono uppercase">3:4 Ratio</span>
+                        <h3 id="lightbox-title" class="font-serif text-2xl text-white font-light mt-4 tracking-wide">温柔冬日里的光晕</h3>
+                        <p id="lightbox-date" class="text-[11px] text-neutral-500 mt-1 font-mono">2026.03.12</p>
+                    </div>
+
+                    <p id="lightbox-desc" class="text-neutral-400 font-light text-sm leading-relaxed tracking-wide">
+                        生活里最温馨的一瞬间不过如此。
+                    </p>
+
+                    <div class="h-[1px] bg-white/5"></div>
+
+                    <!-- EXIF 参数 -->
+                    <div class="space-y-3">
+                        <h4 class="text-xs text-neutral-500 tracking-wider uppercase">EXIF DATA</h4>
+                        <div class="grid grid-cols-2 gap-y-3 gap-x-2 text-xs font-mono text-neutral-300">
+                            <div class="flex items-center space-x-2">
+                                <i data-lucide="aperture" class="w-3.5 h-3.5 text-gold-500/70"></i>
+                                <span id="exif-aperture">f/2.0</span>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <i data-lucide="timer" class="w-3.5 h-3.5 text-gold-500/70"></i>
+                                <span id="exif-shutter">1/125s</span>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <i data-lucide="cpu" class="w-3.5 h-3.5 text-gold-500/70"></i>
+                                <span id="exif-iso">ISO 200</span>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <i data-lucide="disc" class="w-3.5 h-3.5 text-gold-500/70"></i>
+                                <span id="exif-lens">35mm</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-8 pt-4 border-t border-white/5 text-[10px] text-neutral-600 tracking-widest flex justify-between items-center">
+                <span>ZHUXIANG VISION</span>
+                <span class="hover:text-gold-500 cursor-pointer transition-colors interactive-element" onclick="copyImageLink()">复制分享链接</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 极简消息提示 -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 bg-neutral-900 border border-gold-500/30 text-gold-500 px-6 py-3 rounded-xl shadow-2xl opacity-0 pointer-events-none transition-all duration-300 translate-y-2 flex items-center space-x-3">
+        <i data-lucide="info" class="w-4 h-4"></i>
+        <span id="toast-text" class="text-xs tracking-widest">已复制分享链接</span>
+    </div>
+
+    <!-- 背景微弱氛围音 -->
+    <audio id="bg-music" loop src="suhmeduh - Phone Kisses.mp3"></audio>
+
+    <script>
+        // photos array loaded from photos.js
+
+        let lightboxIndex = 0;
+        let activePhotosList = [];
+        let isPlayingSlideshow = false;
+        let slideshowTimer = null;
+
+        // ----------------------------------------------------
+        // 开场动画与画廊网格装载
+        // ----------------------------------------------------
+        window.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+
+            // 1. 开场加载文字渐入
+            setTimeout(() => {
+                document.getElementById('splash-sub').classList.remove('opacity-0', 'translate-y-6');
+            }, 300);
+            setTimeout(() => {
+                document.getElementById('splash-title').classList.remove('opacity-0', 'translate-y-6');
+            }, 600);
+            setTimeout(() => {
+                document.getElementById('splash-desc').classList.remove('opacity-0', 'translate-y-4');
+            }, 800);
+            setTimeout(() => {
+                document.getElementById('splash-line').style.width = '120px';
+            }, 1000);
+
+            // 2. 开场幕帘完美隐退
+            setTimeout(() => {
+                const splash = document.getElementById('splash-screen');
+                splash.style.transition = 'opacity 1.2s cubic-bezier(0.85, 0, 0.15, 1), transform 1.2s cubic-bezier(0.85, 0, 0.15, 1)';
+                splash.style.opacity = '0';
+                splash.style.transform = 'scale(1.08)';
+                setTimeout(() => {
+                    splash.style.display = 'none';
+                }, 1200);
+            }, 3500);
+
+            // 3. 渲染两大独立板块画廊
+            renderSeparateGalleries();
+
+            // 4. 初始化高级鼠标动效
+            initAdvancedInteractions();
+
+            // 5. 背景音乐：鼠标滑动或点击后播放
+            const bgMusic = document.getElementById('bg-music');
+            if (bgMusic) {
+                bgMusic.volume = 0.35;
+                const tryPlay = () => {
+                    if (isMusicPlaying) return;
+                    bgMusic.play().then(() => {
+                        isMusicPlaying = true;
+                    }).catch(() => {});
+                };
+                document.addEventListener('wheel', tryPlay, { once: true });
+                document.addEventListener('click', tryPlay, { once: true });
+                document.addEventListener('touchstart', tryPlay, { once: true });
+            }
+        });
+
+        // ----------------------------------------------------
+        // 分门别类画廊渲染：按比例分组，横向滑动条
+        // ----------------------------------------------------
+        const ratioOrder = ['9:16', '2:3', '3:4', '1:1', '4:3', '3:2', '16:9'];
+        const ratioNames = {
+            '9:16': '竖屏瞬间',
+            '2:3': '经典人像',
+            '3:4': '温情画幅',
+            '1:1': '方形定格',
+            '4:3': '均衡视野',
+            '3:2': '专业构图',
+            '16:9': '电影宽屏'
+        };
+
+        function renderSeparateGalleries() {
+            const lifeGrid = document.getElementById('life-grid');
+            const photoGrid = document.getElementById('photography-grid');
+            lifeGrid.innerHTML = '';
+            photoGrid.innerHTML = '';
+
+            const lifePhotos = photos.filter(p => p.category === 'life');
+            const photoPhotos = photos.filter(p => p.category === 'photography');
+
+            [ { el: lifeGrid, list: lifePhotos, cat: 'life' },
+              { el: photoGrid, list: photoPhotos, cat: 'photography' } ].forEach(({ el, list, cat }) => {
+                ratioOrder.forEach(ratio => {
+                    const group = list.filter(p => p.aspectRatio === ratio);
+                    if (group.length === 0) return;
+                    el.appendChild(createRatioStrip(ratio, group, cat));
+                });
+            });
+
+            lucide.createIcons();
+            initDragScroll();
+        }
+
+        function createRatioStrip(ratio, groupPhotos, cat) {
+            const strip = document.createElement('div');
+            strip.className = 'ratio-strip group/strip';
+
+            const cardHeight = 300;
+            const totalCards = groupPhotos.length;
+
+            strip.innerHTML = `
+                <div class="flex items-center gap-4 mb-5 px-1">
+                    <span class="font-serif text-lg text-white/80 tracking-wider">${ratioNames[ratio]}</span>
+                    <span class="text-[10px] text-gold-500/60 font-mono tracking-widest uppercase">${ratio}</span>
+                    <span class="h-[1px] flex-1 bg-white/[0.04]"></span>
+                    <span class="text-[10px] text-neutral-500 font-mono">${totalCards} 张</span>
+                </div>
+                <div class="scroll-wrapper relative group/scroll">
+                    <!-- 左箭头 -->
+                    <button class="scroll-arrow scroll-arrow-left absolute left-0 top-1/2 -translate-y-1/2 z-20 w-9 h-9 bg-black/70 backdrop-blur-md border border-white/10 rounded-full flex items-center justify-center opacity-0 group-hover/scroll:opacity-100 transition-all duration-300 hover:bg-black/90 hover:border-gold-500/40 disabled:opacity-0 pointer-events-none group-hover/scroll:pointer-events-auto"
+                            data-dir="left">
+                        <i data-lucide="chevron-left" class="w-4 h-4 text-white/70"></i>
+                    </button>
+                    <!-- 右箭头 -->
+                    <button class="scroll-arrow scroll-arrow-right absolute right-0 top-1/2 -translate-y-1/2 z-20 w-9 h-9 bg-black/70 backdrop-blur-md border border-white/10 rounded-full flex items-center justify-center opacity-0 group-hover/scroll:opacity-100 transition-all duration-300 hover:bg-black/90 hover:border-gold-500/40 disabled:opacity-0 pointer-events-none group-hover/scroll:pointer-events-auto"
+                            data-dir="right">
+                        <i data-lucide="chevron-right" class="w-4 h-4 text-white/70"></i>
+                    </button>
+                    <!-- 右侧渐变提示 -->
+                    <div class="scroll-gradient-right absolute right-0 top-0 bottom-0 w-24 z-10 pointer-events-none opacity-0 group-hover/scroll:opacity-100 transition-opacity duration-300"
+                         style="background: linear-gradient(to right, transparent, rgba(5,5,5,0.85));"></div>
+                    <!-- 横滑卡片条 -->
+                    <div class="scroll-strip flex gap-4 overflow-x-auto pb-4 cursor-grab active:cursor-grabbing scrollbar-hide pr-4"
+                         style="scroll-behavior: smooth; -webkit-overflow-scrolling: touch;">
+                        ${groupPhotos.map((p, i) => {
+                            const [rw, rh] = p.aspectRatio.split(':').map(Number);
+                            const cardW = Math.round(cardHeight * rw / rh);
+                            return `
+                            <div class="card-perspective flex-shrink-0 opacity-0 translate-y-8 group/card"
+                                 style="width:${cardW}px;height:${cardHeight}px;animation:fadeInUp 0.8s cubic-bezier(0.16,1,0.3,1) ${i * 60}ms forwards;"
+                                 data-photo-id="${p.id}" data-cat="${cat}">
+                                <div class="gallery-card-inner relative w-full h-full overflow-hidden rounded-xl bg-[#0c0c0c] border border-white/[0.03] transition-all duration-500">
+                                    <img src="${p.imgUrl}" alt=""
+                                         class="w-full h-full object-cover transition-all duration-700 group-hover/card:scale-105"
+                                         loading="lazy">
+                                    <div class="card-light absolute inset-0 opacity-0 transition-opacity duration-300 pointer-events-none"></div>
+                                    <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover/card:opacity-100 transition-opacity duration-500"></div>
+                                    <div class="absolute bottom-3 right-3 w-8 h-8 bg-black/50 backdrop-blur-md border border-white/10 rounded-full flex items-center justify-center opacity-0 group-hover/card:opacity-100 transition-all duration-300">
+                                        <i data-lucide="expand" class="w-3.5 h-3.5 text-gold-200"></i>
+                                    </div>
+                                </div>
+                            </div>`;
+                        }).join('')}
+                    </div>
+                    <!-- 底部位置指示点 -->
+                    <div class="scroll-dots flex items-center justify-center gap-1.5 mt-3 opacity-0 group-hover/scroll:opacity-100 transition-opacity duration-300"
+                         data-total="${totalCards}"></div>
+                </div>
+            `;
+
+            // --- 交互逻辑绑定 ---
+
+            const scrollStrip = strip.querySelector('.scroll-strip');
+            const leftBtn = strip.querySelector('.scroll-arrow-left');
+            const rightBtn = strip.querySelector('.scroll-arrow-right');
+            const dotsContainer = strip.querySelector('.scroll-dots');
+            const gradient = strip.querySelector('.scroll-gradient-right');
+
+            // 生成位置指示点
+            const maxDots = Math.min(totalCards, 12);
+            for (let i = 0; i < maxDots; i++) {
+                const dot = document.createElement('span');
+                dot.className = 'w-1 h-1 rounded-full bg-white/20 transition-all duration-300';
+                dotsContainer.appendChild(dot);
+            }
+
+            // 更新箭头、渐变、指示点状态
+            function updateScrollUI() {
+                const maxScroll = scrollStrip.scrollWidth - scrollStrip.clientWidth;
+                const atStart = scrollStrip.scrollLeft <= 4;
+                const atEnd = scrollStrip.scrollLeft >= maxScroll - 4;
+
+                leftBtn.style.opacity = atStart ? '0' : '';
+                leftBtn.style.pointerEvents = atStart ? 'none' : '';
+                rightBtn.style.opacity = atEnd ? '0' : '';
+                rightBtn.style.pointerEvents = atEnd ? 'none' : '';
+                gradient.style.opacity = atEnd ? '0' : '';
+
+                // 更新指示点
+                if (maxScroll > 0) {
+                    const progress = scrollStrip.scrollLeft / maxScroll;
+                    const activeDot = Math.round(progress * (maxDots - 1));
+                    dotsContainer.querySelectorAll('span').forEach((d, i) => {
+                        d.classList.toggle('bg-gold-500', i === activeDot);
+                        d.classList.toggle('bg-white/20', i !== activeDot);
+                        d.classList.toggle('w-4', i === activeDot);
+                        d.classList.toggle('w-1', i !== activeDot);
+                    });
+                }
+            }
+
+            scrollStrip.addEventListener('scroll', updateScrollUI, { passive: true });
+
+            // 箭头点击
+            leftBtn.addEventListener('click', () => {
+                scrollStrip.scrollBy({ left: -400, behavior: 'smooth' });
+            });
+            rightBtn.addEventListener('click', () => {
+                scrollStrip.scrollBy({ left: 400, behavior: 'smooth' });
+            });
+
+            // 初始状态
+            setTimeout(updateScrollUI, 100);
+
+            // Click handler for each card
+            strip.querySelectorAll('.card-perspective').forEach(card => {
+                card.addEventListener('click', () => {
+                    const photoId = parseInt(card.dataset.photoId);
+                    const c = card.dataset.cat;
+                    activePhotosList = photos.filter(p => p.category === c);
+                    const idx = activePhotosList.findIndex(p => p.id === photoId);
+                    openLightbox(idx);
+                });
+            });
+
+            return strip;
+        }
+
+        // ----------------------------------------------------
+        // 高级鼠标微交互系统 v2
+        // ----------------------------------------------------
+        function initAdvancedInteractions() {
+            const cursor = document.getElementById('custom-cursor');
+            const cursorDot = document.getElementById('custom-cursor-dot');
+            const spotlight = document.getElementById('mouse-spotlight');
+            const heroVideo = document.getElementById('hero-video');
+            const heroText = document.getElementById('hero-text-container');
+
+            let mouseX = window.innerWidth / 2;
+            let mouseY = window.innerHeight / 2;
+            let currentCursorX = mouseX, currentCursorY = mouseY;
+            let currentDotX = mouseX, currentDotY = mouseY;
+            let isOverCard = false;
+
+            // Spotlight with larger radius
+            window.addEventListener('mousemove', (e) => {
+                mouseX = e.clientX;
+                mouseY = e.clientY;
+                spotlight.style.setProperty('--x', `${mouseX}px`);
+                spotlight.style.setProperty('--y', `${mouseY}px`);
+
+                if (heroVideo && heroText) {
+                    const nx = (mouseX / window.innerWidth) - 0.5;
+                    const ny = (mouseY / window.innerHeight) - 0.5;
+                    heroVideo.style.transform = `scale(1.05) translate3d(${nx * -15}px, ${ny * -15}px, 0)`;
+                    heroText.style.transform = `translate3d(${nx * 10}px, ${ny * 10}px, 0)`;
+                }
+
+                // Card lighting effect - glow follows cursor on each card
+                document.querySelectorAll('.card-light').forEach(light => {
+                    const card = light.closest('.gallery-card-inner');
+                    if (!card) return;
+                    const r = card.getBoundingClientRect();
+                    const cx = e.clientX - r.left;
+                    const cy = e.clientY - r.top;
+                    const inside = cx >= -50 && cx <= r.width + 50 && cy >= -50 && cy <= r.height + 50;
+                    if (inside) {
+                        light.style.opacity = '1';
+                        light.style.background = `radial-gradient(600px circle at ${cx}px ${cy}px, rgba(197,168,128,0.12), rgba(197,168,128,0.03) 40%, transparent 70%)`;
+                    } else {
+                        light.style.opacity = '0';
+                    }
+                });
+            });
+
+            // Cursor tick loop
+            function tick() {
+                currentCursorX += (mouseX - currentCursorX) * 0.1;
+                currentCursorY += (mouseY - currentCursorY) * 0.1;
+                cursor.style.left = `${currentCursorX}px`;
+                cursor.style.top = `${currentCursorY}px`;
+
+                currentDotX += (mouseX - currentDotX) * 0.25;
+                currentDotY += (mouseY - currentDotY) * 0.25;
+                cursorDot.style.left = `${currentDotX}px`;
+                cursorDot.style.top = `${currentDotY}px`;
+
+                requestAnimationFrame(tick);
+            }
+            requestAnimationFrame(tick);
+
+            // Cursor morph on interactive targets
+            document.addEventListener('mouseover', (e) => {
+                const target = e.target.closest('.interactive-element') || e.target.closest('.gallery-card-inner');
+                if (target) {
+                    isOverCard = true;
+                    cursor.style.width = '50px';
+                    cursor.style.height = '50px';
+                    cursor.style.borderColor = 'rgba(197, 168, 128, 0.7)';
+                    cursor.style.backgroundColor = 'rgba(197, 168, 128, 0.05)';
+                    cursor.style.mixBlendMode = 'difference';
+                    cursorDot.style.backgroundColor = '#ffffff';
+                }
+            });
+            document.addEventListener('mouseout', (e) => {
+                const target = e.target.closest('.interactive-element') || e.target.closest('.gallery-card-inner');
+                if (target) {
+                    isOverCard = false;
+                    cursor.style.width = '28px';
+                    cursor.style.height = '28px';
+                    cursor.style.borderColor = 'rgba(197, 168, 128, 0.35)';
+                    cursor.style.backgroundColor = 'transparent';
+                    cursor.style.mixBlendMode = 'normal';
+                    cursorDot.style.backgroundColor = '#c5a880';
+                }
+            });
+
+            // Enhanced 3D Tilt with depth
+            document.addEventListener('mousemove', (e) => {
+                const card = e.target.closest('.gallery-card-inner');
+                if (!card) {
+                    // Reset all cards when not hovering
+                    document.querySelectorAll('.gallery-card-inner').forEach(c => {
+                        if (!c.matches(':hover')) {
+                            c.style.transform = '';
+                            const img = c.querySelector('img');
+                            if (img) img.style.transform = '';
+                        }
+                    });
+                    return;
+                }
+
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const midX = rect.width / 2;
+                const midY = rect.height / 2;
+                const tiltX = ((y - midY) / midY) * -12;
+                const tiltY = ((x - midX) / midX) * 12;
+
+                card.style.transform = `perspective(800px) rotateX(${tiltX}deg) rotateY(${tiltY}deg) scale(1.04)`;
+                card.style.transition = 'transform 0.15s ease-out';
+
+                const img = card.querySelector('img');
+                if (img) {
+                    img.style.transform = `scale(1.1) translate3d(${-tiltY * 0.8}px, ${tiltX * 0.8}px, 0)`;
+                    img.style.transition = 'transform 0.15s ease-out';
+                }
+            });
+
+            document.addEventListener('mouseout', (e) => {
+                const card = e.target.closest('.gallery-card-inner');
+                if (!card) return;
+                card.style.transition = 'transform 0.5s cubic-bezier(0.16, 1, 0.3, 1)';
+                card.style.transform = 'perspective(800px) rotateX(0deg) rotateY(0deg) scale(1)';
+                const img = card.querySelector('img');
+                if (img) {
+                    img.style.transition = 'transform 0.5s cubic-bezier(0.16, 1, 0.3, 1)';
+                    img.style.transform = 'scale(1) translate3d(0, 0, 0)';
+                }
+                // Fade card light
+                const light = card.querySelector('.card-light');
+                if (light) light.style.opacity = '0';
+            });
+        }
+
+        // ----------------------------------------------------
+        // 横向拖拽滑动 (Drag to Scroll)
+        // ----------------------------------------------------
+        function initDragScroll() {
+            document.querySelectorAll('.scroll-strip').forEach(strip => {
+                let isDown = false, startX, scrollLeft;
+
+                strip.addEventListener('mousedown', (e) => {
+                    isDown = true;
+                    strip.classList.add('cursor-grabbing');
+                    startX = e.pageX - strip.offsetLeft;
+                    scrollLeft = strip.scrollLeft;
+                });
+
+                strip.addEventListener('mouseleave', () => {
+                    isDown = false;
+                    strip.classList.remove('cursor-grabbing');
+                });
+
+                strip.addEventListener('mouseup', () => {
+                    isDown = false;
+                    strip.classList.remove('cursor-grabbing');
+                });
+
+                strip.addEventListener('mousemove', (e) => {
+                    if (!isDown) return;
+                    e.preventDefault();
+                    const x = e.pageX - strip.offsetLeft;
+                    const walk = (x - startX) * 1.5;
+                    strip.scrollLeft = scrollLeft - walk;
+                });
+            });
+        }
+
+        // ----------------------------------------------------
+        // 高级沉浸式灯箱管理系统
+        // ----------------------------------------------------
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const lightboxSpinner = document.getElementById('lightbox-spinner');
+
+        function openLightbox(index) {
+            lightboxIndex = index;
+            updateLightboxContent();
+
+            lightbox.classList.remove('pointer-events-none');
+            lightbox.classList.add('opacity-100');
+            document.body.style.overflow = 'hidden'; 
+        }
+
+        function closeLightbox() {
+            lightbox.classList.add('pointer-events-none');
+            lightbox.classList.remove('opacity-100');
+            document.body.style.overflow = 'auto'; 
+            
+            if (isPlayingSlideshow) {
+                toggleSlideshow(); 
+            }
+        }
+
+        function updateLightboxContent() {
+            const currentPhoto = activePhotosList[lightboxIndex];
+            if (!currentPhoto) return;
+
+            lightboxImg.classList.add('opacity-0', 'scale-95');
+            lightboxSpinner.classList.remove('opacity-0');
+
+            setTimeout(() => {
+                lightboxImg.src = currentPhoto.imgUrl;
+                lightboxImg.alt = currentPhoto.title || 'Photo';
+
+                document.getElementById('lightbox-index').innerText = `${String(lightboxIndex + 1).padStart(2, '0')} / ${String(activePhotosList.length).padStart(2, '0')}`;
+                document.getElementById('lightbox-tag').innerText = currentPhoto.category === 'life' ? '生活日记' : '摄影创作';
+                document.getElementById('lightbox-ratio-badge').innerText = `${currentPhoto.aspectRatio} 画幅`;
+                document.getElementById('lightbox-title').innerText = currentPhoto.title || currentPhoto.aspectRatio + ' 瞬间';
+                document.getElementById('lightbox-date').innerText = currentPhoto.date ? `定格于: ${currentPhoto.date}` : '';
+                document.getElementById('lightbox-desc').innerText = currentPhoto.desc || '';
+
+                const exif = currentPhoto.exif || {};
+                document.getElementById('exif-aperture').innerText = exif.aperture || '--';
+                document.getElementById('exif-shutter').innerText = exif.shutter || '--';
+                document.getElementById('exif-iso').innerText = exif.iso ? `ISO ${exif.iso}` : '--';
+                document.getElementById('exif-lens').innerText = exif.lens || '--';
+            }, 250);
+        }
+
+        function onLightboxImageLoad() {
+            lightboxImg.classList.remove('opacity-0', 'scale-95');
+            lightboxSpinner.classList.add('opacity-0');
+        }
+
+        function prevImage() {
+            lightboxIndex = (lightboxIndex - 1 + activePhotosList.length) % activePhotosList.length;
+            updateLightboxContent();
+        }
+
+        function nextImage() {
+            lightboxIndex = (lightboxIndex + 1) % activePhotosList.length;
+            updateLightboxContent();
+        }
+
+        // 自动轮播播放
+        function toggleSlideshow() {
+            const btn = document.getElementById('slideshow-btn');
+            if (isPlayingSlideshow) {
+                clearInterval(slideshowTimer);
+                btn.innerHTML = `<i data-lucide="play" class="w-4 h-4"></i>`;
+                showToast("已暂停自动播放");
+                isPlayingSlideshow = false;
+            } else {
+                slideshowTimer = setInterval(nextImage, 4000);
+                btn.innerHTML = `<i data-lucide="pause" class="w-4 h-4 text-gold-500 animate-pulse"></i>`;
+                showToast("幻灯片已开启4秒轮播");
+                isPlayingSlideshow = true;
+            }
+            lucide.createIcons();
+        }
+
+        // ----------------------------------------------------
+        // 小组件：提示框、移动菜单、音乐、链接拷贝
+        // ----------------------------------------------------
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-text').innerText = msg;
+            toast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-2');
+            
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-2');
+            }, 3000);
+        }
+
+        function copyImageLink() {
+            const currentPhoto = activePhotosList[lightboxIndex];
+            if (!currentPhoto) return;
+            
+            const dummyLink = `${window.location.origin}${window.location.pathname}?photo=${currentPhoto.id}`;
+            const tempInput = document.createElement('input');
+            tempInput.value = dummyLink;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            showToast("成功拷贝当前相片的直达链接！");
+        }
+
+        let isMobileMenuOpen = false;
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('menu-icon');
+            if (isMobileMenuOpen) {
+                menu.classList.add('translate-x-full');
+                icon.setAttribute('data-lucide', 'menu');
+                isMobileMenuOpen = false;
+            } else {
+                menu.classList.remove('translate-x-full');
+                icon.setAttribute('data-lucide', 'x');
+                isMobileMenuOpen = true;
+            }
+            lucide.createIcons();
+        }
+
+        let isMusicPlaying = false;
+        const bgMusic = document.getElementById('bg-music');
+        function toggleMusic() {
+            if (isMusicPlaying) {
+                bgMusic.pause();
+                showToast("环境音乐已静音");
+                isMusicPlaying = false;
+            } else {
+                bgMusic.play().then(() => {
+                    showToast("氛围纯音乐开启中...");
+                    isMusicPlaying = true;
+                }).catch(() => {
+                    showToast("轻触页面后再次点击即可播放");
+                });
+            }
+        }
+
+        // 键盘按键逻辑支持
+        document.addEventListener('keydown', (e) => {
+            const isLightboxOpen = !lightbox.classList.contains('pointer-events-none');
+            if (!isLightboxOpen) return;
+
+            if (e.key === 'Escape') {
+                closeLightbox();
+            } else if (e.key === 'ArrowRight') {
+                nextImage();
+            } else if (e.key === 'ArrowLeft') {
+                prevImage();
+            }
+        });
+    </script>
+
+    <!-- 关键视觉效果补充 -->
+    <style>
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes videoFadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* 瀑布流卡片不跨列断开 */
+        .break-inside-avoid {
+            break-inside: avoid;
+        }
+    </style>
+</body>
+</html>
